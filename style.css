@@ -1289,3 +1289,31 @@ h1, h2, h3, .site-title { font-weight: 700; }
 @media(max-width:800px){.rewards-grid{grid-template-columns:1fr;}.reward-panel{padding:24px;}}
 @media(prefers-reduced-motion:reduce){.achievement-badge.unlocked{animation:none;}.achievement-badge,.reward-next .button,#contact-form .button{transition:none;}.reward-next .button:hover,.reward-next .button:focus-visible,#contact-form .button:hover,#contact-form .button:focus-visible{transform:none;}}
 
+
+/* Final refinements: shared header, compact introduction and aligned cards. */
+.site-header { padding: 18px 20px 8px; }
+.site-title { margin: 0 0 12px; }
+.site-header nav { margin: 0 0 12px; gap: 12px 25px; }
+.home-intro { padding: 8px 12px 0; }
+.home-intro .main-logo { display: block; width: 200px; height: auto; max-width: 70%; margin: 0 auto 8px; }
+.home-intro h2 { margin: 0 auto 10px; font-size: clamp(24px, 3vw, 34px); }
+.home-description { max-width: 60ch; margin: 0 auto 16px; font-size: 17px; }
+.sample-quest { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; max-width: 580px; margin: 0 auto 18px; padding: 12px 16px; border: 1px solid #B8B5FF; border-radius: 14px; background: #172554; }
+.sample-label { color: #D5CFFF; font-size: 14px; }
+.sample-reward { color: #8BE9FD; font-weight: bold; }
+.home-intro .button { margin-bottom: 12px; }
+.home-page .cards { margin-top: 20px; }
+.home-page .card { justify-content: flex-start; min-height: 250px; }
+.home-page .card h2 { min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
+.home-page .card p { margin-bottom: 18px; }
+.home-page .card a { margin-top: auto; font-size: 16px; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+.home-page .card a:hover, .home-page .card a:focus-visible { color: #fff; }
+@media (max-width: 899px) {
+    .home-page .card { min-height: 0; }
+    .home-page .card h2 { min-height: 0; }
+}
+@media (max-width: 599px) {
+    .home-intro .main-logo { width: 160px; }
+    .sample-quest { flex-direction: column; gap: 4px; }
+    .site-header nav { gap: 10px 16px; }
+}
