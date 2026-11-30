@@ -1,77 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Dragon Champions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261129">
-</head>
-<body>
-
-<header class="site-header">
-    <h1 class="site-title">Dragon Champions</h1>
-    <nav aria-label="Main navigation">
+    <link rel="stylesheet" href="style.css?v=20261130">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="site-title">Dragon Champions</h1>
+      <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="profile.html">Profile</a>
         <a href="daily-quest.html">Daily Quest</a>
         <a href="rewards.html">Rewards</a>
         <a href="about.html" class="active" aria-current="page">About</a>
         <a href="contact.html">Contact Us</a>
-    </nav>
-</header>
-
-<main class="about-page">
-    <section class="about-hero">
-        <video class="about-logo-video" autoplay loop muted playsinline preload="auto" poster="images/dragon_champions_logo.png" aria-label="Dragon Champions animated logo introduction">
-            <source src="dragon-champions-intro.mp4" type="video/mp4">
-            <source src="video/dragon-champions-intro.mp4" type="video/mp4">
-            Your browser does not support HTML video.
+      </nav>
+    </header>
+    <main class="about-page">
+      <section class="about-hero">
+        <video class="about-logo-video" autoplay loop muted playsinline controls preload="metadata" poster="images/dragon_champions_logo.png" aria-label="Dragon Champions animated logo introduction">
+          <source src="dragon-champions-intro.mp4" type="video/mp4">
+          <source src="video/dragon-champions-intro.mp4" type="video/mp4">
+          Your browser does not support HTML video.
         </video>
         <div>
-            <p class="about-eyebrow">WELCOME, CHAMPION</p>
-            <h2>About Dragon Champions</h2>
-            <p class="about-tagline">Turn everyday goals into an epic adventure.</p>
-            <p>Dragon Champions is a fantasy-themed quest website where everyday tasks become exciting challenges. Create daily quests, earn experience points (XP), and make your journey your own with an avatar and Guardian Dragon.</p>
-            <a class="button about-button" href="daily-quest.html">Start Your Quest →</a>
+          <p class="about-eyebrow">WELCOME, CHAMPION</p>
+          <h2>About Dragon Champions</h2>
+          <p class="about-tagline">Turn everyday goals into an epic adventure.</p>
+          <p>Dragon Champions is a fantasy-themed quest website where everyday tasks become exciting challenges. Create daily quests, earn experience points (XP), and make your journey your own with an avatar and Guardian Dragon.</p>
+          <a class="button about-button" href="daily-quest.html">Start Your Quest →</a>
         </div>
-    </section>
-    <section class="about-features" aria-labelledby="about-how">
+      </section>
+      <section class="about-features" aria-labelledby="about-how">
         <h2 id="about-how">How Dragon Champions Works</h2>
         <div class="about-grid">
-            <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">✓</span><h3>Create Daily Quests</h3><p>Add your own tasks and check them off when you finish. You can also delete quests you no longer need.</p></article>
-            <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">★</span><h3>Earn XP</h3><p>Completed quests earn experience points. Finish all your current quests to unlock a daily XP bonus.</p></article>
-            <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">◆</span><h3>Choose Your Guardian</h3><p>Visit your profile to select a Guardian Dragon and an avatar that represent you.</p></article>
-            <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">↗</span><h3>Track Your Progress</h3><p>See your completed quest count and Champion level on your profile as you earn XP.</p></article>
+          <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">✓</span>
+            <h3>Create Daily Quests</h3>
+            <p>Add your own tasks and check them off when you finish. You can also delete quests you no longer need.</p>
+          </article>
+          <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">★</span>
+            <h3>Earn XP</h3>
+            <p>Completed quests earn experience points. Finish all your current quests to unlock a daily XP bonus.</p>
+          </article>
+          <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">◆</span>
+            <h3>Choose Your Guardian</h3>
+            <p>Visit your profile to select a Guardian Dragon and an avatar that represent you.</p>
+          </article>
+          <article class="about-feature"><span class="about-feature-icon" aria-hidden="true">↗</span>
+            <h3>Track Your Progress</h3>
+            <p>See your completed quest count and Champion level on your profile as you earn XP.</p>
+          </article>
         </div>
-    
-    </section>
-    <section class="about-finale">
+      </section>
+      <section class="about-finale">
         <h2>Every Champion Starts With One Quest</h2>
         <button type="button" id="quest-info-button" class="button" aria-expanded="true" aria-controls="quest-info-content">Hide Quest Info</button>
         <div id="quest-info-content">
-            <p>Small accomplishments add up. Choose your dragon, set a goal, and start your adventure.</p>
-            <div class="about-actions"><a class="button" href="profile.html">Choose Your Dragon →</a><a class="about-text-link" href="daily-quest.html">Explore Daily Quests →</a></div>
+          <p>Small accomplishments add up. Choose your dragon, set a goal, and start your adventure.</p>
+          <div class="about-actions"><a class="button" href="profile.html">Choose Your Dragon →</a><a class="about-text-link" href="daily-quest.html">Explore Daily Quests →</a>
+          </div>
         </div>
-    </section>
-</main>
-<footer><p>Contact Us | Social Media | &copy; 2026 Dragon Champions
-</p></footer>
-
-
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-    $(document).ready(function () {
-        $('#quest-info-button').click(function () {
-            $('#quest-info-content').slideToggle(400);
-            var isOpen = $(this).attr('aria-expanded') === 'true';
-            $(this).attr('aria-expanded', String(!isOpen));
-            $(this).text(isOpen ? 'Show Quest Info' : 'Hide Quest Info');
+      </section>
+    </main>
+    <footer>
+      <p>Contact Us | Social Media | &copy; 2026 Dragon Champions
+      </p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js">
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#quest-info-button').click(function () {
+                $('#quest-info-content').slideToggle(400);
+                var isOpen = $(this).attr('aria-expanded') === 'true';
+                $(this).attr('aria-expanded', String(!isOpen));
+                $(this).text(isOpen ? 'Show Quest Info' : 'Hide Quest Info');
+            });
         });
-    });
-</script>
-</body>
+    </script>
+  </body>
 </html>

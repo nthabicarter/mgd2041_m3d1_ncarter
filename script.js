@@ -19,12 +19,6 @@ function loadQuests() {
   ];
 }
 
-
-
-
-
-
-
 function saveQuests() {
   localStorage.setItem(storageKey, JSON.stringify(quests));
 }
@@ -36,8 +30,6 @@ function getEarnedXP() {
   }
   return total;
 }
-
-
 
 function showQuests() {
   var list = document.getElementById('quest-list');
@@ -59,9 +51,11 @@ function showQuests() {
     checkbox.dataset.questId = quest.id;
     checkbox.addEventListener('change', changeQuest);
 
-    var heading = document.createElement('h2');
+    var heading = document.createElement('span');
+    heading.className = 'quest-title';
     heading.textContent = quest.name;
-    var description = document.createElement('p');
+    var description = document.createElement('span');
+    description.className = 'quest-description';
     description.textContent = quest.description;
     var points = document.createElement('strong');
     points.textContent = '+' + quest.xp + ' XP';
@@ -141,11 +135,19 @@ function deleteCheckedQuest() {
   document.getElementById('quest-message').textContent = 'Check a quest first, then click Delete Quest.';
 }
 
+// Keep the preview description in sync with the selected artwork.
+function updateProfilePreview(type, choice) {
+  var preview = document.getElementById(type + '-preview');
+  var options = document.querySelectorAll('input[name="' + type + '"]');
+  preview.src = 'images/' + type + choice + '.png';
+  preview.alt = options[Number(choice) - 1].parentElement.querySelector('img').alt;
+}
+
 function chooseProfileImage(event) {
   var radio = event.target;
   var type = radio.name;
   var choice = radio.dataset.choice;
-  document.getElementById(type + '-preview').src = 'images/' + type + choice + '.png';
+  updateProfilePreview(type, choice);
   localStorage.setItem('dragonChampions-' + type, choice);
 }
 
@@ -158,7 +160,7 @@ function setupProfileChoice(type) {
     radios[i].checked = (i + 1 === selected);
     radios[i].addEventListener('change', chooseProfileImage);
   }
-  document.getElementById(type + '-preview').src = 'images/' + type + selected + '.png';
+  updateProfilePreview(type, selected);
 }
 
 function startWebsite() {
@@ -182,13 +184,13 @@ function startWebsite() {
 
 startWebsite();
 
-
-
 if (typeof jQuery !== 'undefined') {
   jQuery(function ($) {
     var dragon = $('#dragonLogo');
     if (dragon.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var dragonCycles = 0;
       function floatDragon() {
+        if (dragonCycles++ >= 2) return;
         dragon.animate({ top: '-15px' }, 1200)
               .animate({ top: '0px' }, 1200, floatDragon);
       }
@@ -197,7 +199,6 @@ if (typeof jQuery !== 'undefined') {
   });
 }
 
-
 if (typeof jQuery !== 'undefined') {
   jQuery(function ($) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -205,7 +206,9 @@ if (typeof jQuery !== 'undefined') {
     function floatProfileImage(selector, distance, speed) {
       var picture = $(selector);
       if (!picture.length) return;
+      var cycles = 0;
       function floatAgain() {
+        if (cycles++ >= 1) return;
         picture.animate({ top: -distance + 'px' }, speed)
                .animate({ top: '0px' }, speed, floatAgain);
       }
