@@ -1751,3 +1751,28 @@ video:focus-visible,
 .quest-description {
   display: block;
 }
+
+/* Champion name editor */
+#champion-name { overflow-wrap: anywhere; }
+#edit-champion-name, #champion-name-form button {
+  font: 600 13px 'Chakra Petch', Arial, sans-serif;
+  color: #8be9fd;
+  background: #18234a;
+  border: 1px solid #8be9fd;
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+#champion-name-form label { display: block; margin: 6px 0; }
+#champion-name-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 200px;
+  padding: 7px;
+  border: 1px solid #b8b2ff;
+  border-radius: 6px;
+  background: #0b162d;
+  color: white;
+  font: inherit;
+}

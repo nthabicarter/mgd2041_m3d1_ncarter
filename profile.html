@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261204">
+    <link rel="stylesheet" href="style.css?v=20261204-name">
   </head>
   <body>
     <header class="site-header">
@@ -27,7 +27,14 @@
       <section class="profile-hero">
         <div class="profile-preview">
           <img id="avatar-preview" src="images/avatar1.png" alt="Girl with dark braided hair in a purple celestial frame">
-          <p>My Avatar</p>
+          <p id="champion-name" aria-live="polite">Champion</p>
+          <button type="button" id="edit-champion-name">Edit Name</button>
+          <form id="champion-name-form" hidden>
+            <label for="champion-name-input">Champion name</label>
+            <input id="champion-name-input" type="text" maxlength="30" required>
+            <button type="submit">Save</button>
+            <button type="button" id="cancel-champion-name">Cancel</button>
+          </form>
         </div>
         <div class="profile-title">
           <h1>My Profile</h1>
@@ -114,7 +121,7 @@
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js">
     </script>
-    <script src="script.js" defer>
+    <script src="script.js?v=20261204-name" defer>
     </script>
   </body>
 </html>

@@ -12,11 +12,7 @@ function loadQuests() {
       console.log('Could not load saved quests.');
     }
   }
-  return [
-    { id: 'study', name: 'Study', description: 'Study for 20 minutes', xp: 100, done: false },
-    { id: 'clean', name: 'Clean Up', description: 'Clean and organize your space', xp: 75, done: false },
-    { id: 'water', name: 'Hydrate', description: 'Remember to drink water', xp: 50, done: false }
-  ];
+  return [];
 }
 
 function saveQuests() {
@@ -163,6 +159,42 @@ function setupProfileChoice(type) {
   updateProfilePreview(type, selected);
 }
 
+// Save a custom Champion name on this browser.
+function setupChampionName() {
+  var name = document.getElementById('champion-name');
+  var edit = document.getElementById('edit-champion-name');
+  var form = document.getElementById('champion-name-form');
+  var input = document.getElementById('champion-name-input');
+  var key = 'dragonChampions-name';
+  name.textContent = localStorage.getItem(key) || 'Champion';
+
+  function closeEditor() {
+    form.hidden = true;
+    edit.hidden = false;
+    edit.focus();
+  }
+
+  edit.addEventListener('click', function () {
+    input.value = name.textContent;
+    form.hidden = false;
+    edit.hidden = true;
+    input.focus();
+    input.select();
+  });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var newName = input.value.trim();
+    if (!newName) {
+      input.focus();
+      return;
+    }
+    localStorage.setItem(key, newName);
+    name.textContent = newName;
+    closeEditor();
+  });
+  document.getElementById('cancel-champion-name').addEventListener('click', closeEditor);
+}
+
 function startWebsite() {
   quests = loadQuests();
   if (document.getElementById('quest-list')) {
@@ -171,6 +203,7 @@ function startWebsite() {
     document.querySelector('.delete-button').addEventListener('click', deleteCheckedQuest);
   }
   if (document.getElementById('avatar-preview')) {
+    setupChampionName();
     setupProfileChoice('avatar');
     setupProfileChoice('dragon');
     var completed = 0;
