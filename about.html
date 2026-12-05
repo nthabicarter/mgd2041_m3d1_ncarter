@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Dragon Champions</title>
+    <meta name="description" content="Discover how Dragon Champions turns everyday goals into fantasy quests.">
+    <meta name="keywords" content="Dragon Champions, fantasy productivity, quest website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261130">
+    <link rel="stylesheet" href="style.css?v=20261204">
   </head>
   <body>
     <header class="site-header">
@@ -23,8 +25,7 @@
     </header>
     <main class="about-page">
       <section class="about-hero">
-        <video class="about-logo-video" autoplay loop muted playsinline controls preload="metadata" poster="images/dragon_champions_logo.png" aria-label="Dragon Champions animated logo introduction">
-          <source src="dragon-champions-intro.mp4" type="video/mp4">
+        <video class="about-logo-video" autoplay muted playsinline controls preload="metadata" poster="images/dragon_champions_logo.png" aria-label="Dragon Champions animated logo introduction">
           <source src="video/dragon-champions-intro.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
@@ -75,8 +76,11 @@
     </script>
     <script>
         $(document).ready(function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector('video').pause();
+            }
             $('#quest-info-button').click(function () {
-                $('#quest-info-content').slideToggle(400);
+                $('#quest-info-content').slideToggle(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
                 var isOpen = $(this).attr('aria-expanded') === 'true';
                 $(this).attr('aria-expanded', String(!isOpen));
                 $(this).text(isOpen ? 'Show Quest Info' : 'Hide Quest Info');

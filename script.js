@@ -236,11 +236,4 @@ function showRewards() {
 }
 showRewards();
 
-// Demo contact form: no recipient configured, so don't pretend a message was sent.
-var contactForm = document.getElementById('contact-form');
-if (contactForm) {
-  contactForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    document.getElementById('contact-status').textContent = 'Demo only: A contact email address needs to be configured before messages can be sent.';
-  });
-}
+// The contact form uses its HTML action and POST method to send messages to Formspree.
