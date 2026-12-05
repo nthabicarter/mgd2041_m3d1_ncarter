@@ -1753,8 +1753,9 @@ video:focus-visible,
 }
 
 /* Champion name editor */
-#champion-name { overflow-wrap: anywhere; }
-#edit-champion-name, #champion-name-form button {
+#champion-name, #guardian-name { overflow-wrap: anywhere; }
+#edit-champion-name, #champion-name-form button,
+#edit-dragon-name, #dragon-name-form button {
   font: 600 13px 'Chakra Petch', Arial, sans-serif;
   color: #8be9fd;
   background: #18234a;
@@ -1764,8 +1765,8 @@ video:focus-visible,
   margin-top: 6px;
   cursor: pointer;
 }
-#champion-name-form label { display: block; margin: 6px 0; }
-#champion-name-input {
+#champion-name-form label, #dragon-name-form label { display: block; margin: 6px 0; }
+#champion-name-input, #dragon-name-input {
   box-sizing: border-box;
   width: 100%;
   max-width: 200px;
@@ -1775,4 +1776,87 @@ video:focus-visible,
   background: #0b162d;
   color: white;
   font: inherit;
+}
+
+/* First-time Champion setup and personalized profile. */
+.profile-title h2 {
+  font-family: 'Chakra Petch', Arial, sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+#quest-setup {
+  box-sizing: border-box;
+  width: min(680px, 92vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: #253a80;
+  color: #fff;
+  border: 2px solid #b8b5ff;
+  border-radius: 14px;
+  padding: clamp(16px, 4vw, 30px);
+  text-align: left;
+}
+#quest-setup::backdrop { background: rgba(8, 13, 35, .82); }
+#quest-setup h2 { margin-top: 0; }
+#setup-name { display: block; box-sizing: border-box; width: 100%; padding: 12px; margin: 8px 0 18px; background: #0b162d; color: white; border: 1px solid #b8b5ff; border-radius: 8px; font: inherit; }
+#quest-setup fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+#quest-setup legend { font-weight: bold; margin-bottom: 12px; }
+.setup-dragons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dragon-element { display: block; font-size: 12px; margin-top: 4px; }
+.setup-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.setup-actions button { cursor: pointer; font: inherit; font-weight: bold; }
+#cancel-setup { color: #8be9fd; background: #172554; border: 1px solid #8be9fd; border-radius: 8px; padding: 10px 18px; }
+@media (max-width: 599px) { .setup-dragons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Profile selection cards: equal heights and a compact selection badge. */
+.profile-hero {
+  max-width: 820px;
+  gap: 20px;
+  margin: 20px auto 25px;
+}
+.profile-choices .avatar-options,
+.profile-choices .dragon-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.profile-choices .picture-choice {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 5px;
+}
+.profile-choices .picture-choice img { height: 90px; flex-shrink: 0; }
+.profile-choices .selectable-choice:has(input:checked)::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 50%;
+  background: #8be9fd;
+  color: #172554;
+  font-size: 14px;
+  line-height: 1;
+}
+#edit-champion-name, #edit-dragon-name {
+  box-sizing: border-box;
+  width: 150px;
+  max-width: 100%;
+}
+@media (max-width: 899px) {
+  .profile-hero { max-width: 540px; }
+}
+@media (max-width: 599px) {
+  .profile-choices .avatar-options,
+  .profile-choices .dragon-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

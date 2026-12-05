@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261204">
+    <link rel="stylesheet" href="style.css?v=20261204-profile-polished">
   </head>
   <body>
     <header class="site-header">
@@ -36,8 +36,45 @@
           <strong>Study for 20 minutes</strong>
           <span class="sample-reward">Reward: +100 XP</span>
         </div>
-        <a href="daily-quest.html" class="button">Start Your Quest →</a>
+        <a href="profile.html" id="start-quest" class="button">Start Your Quest →</a>
       </section>
+      <dialog id="quest-setup" aria-labelledby="setup-title">
+        <form id="quest-setup-form">
+          <h2 id="setup-title">Begin Your Adventure</h2>
+          <p>Choose your Champion name and Guardian Dragon.</p>
+          <label for="setup-name">Champion name</label>
+          <input id="setup-name" type="text" maxlength="30" required autocomplete="nickname">
+          <fieldset>
+            <legend>Choose your Guardian Dragon</legend>
+            <div class="setup-dragons">
+              <label class="picture-choice selectable-choice">
+                <input type="radio" name="setup-dragon" value="1" required>
+                <img src="images/dragon1.png" alt="">
+                <span class="choice-caption">Glacius</span><span class="dragon-element">Ice Dragon</span>
+              </label>
+              <label class="picture-choice selectable-choice">
+                <input type="radio" name="setup-dragon" value="2" required>
+                <img src="images/dragon2.png" alt="">
+                <span class="choice-caption">Lunara</span><span class="dragon-element">Galaxy Dragon</span>
+              </label>
+              <label class="picture-choice selectable-choice">
+                <input type="radio" name="setup-dragon" value="3" required>
+                <img src="images/dragon3.png" alt="">
+                <span class="choice-caption">Terranox</span><span class="dragon-element">Earth Dragon</span>
+              </label>
+              <label class="picture-choice selectable-choice">
+                <input type="radio" name="setup-dragon" value="4" required>
+                <img src="images/dragon4.png" alt="">
+                <span class="choice-caption">Ignis</span><span class="dragon-element">Fire Dragon</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="setup-actions">
+            <button class="button" type="submit">Create My Profile</button>
+            <button type="button" id="cancel-setup">Cancel</button>
+          </div>
+        </form>
+      </dialog>
       <section class="cards">
         <div class="card">
           <div class="circle-icon">✓</div>
@@ -67,7 +104,7 @@
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js">
     </script>
-    <script src="script.js">
+    <script src="script.js?v=20261204-profile-names">
     </script>
   </body>
 </html>

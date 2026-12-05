@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261204-name">
+    <link rel="stylesheet" href="style.css?v=20261204-profile-polished">
   </head>
   <body>
     <header class="site-header">
@@ -37,12 +37,18 @@
           </form>
         </div>
         <div class="profile-title">
-          <h1>My Profile</h1>
-          <p>Choose an avatar and Guardian Dragon for your Champion profile.</p>
+          <h2 id="profile-welcome">Welcome, Champion!</h2>
         </div>
         <div class="profile-preview">
           <img id="dragon-preview" src="images/dragon1.png" alt="Blue dragon with icy wings">
-          <p>My Guardian Dragon</p>
+          <p id="guardian-name" aria-live="polite">Glacius</p>
+          <button type="button" id="edit-dragon-name">Edit Dragon Name</button>
+          <form id="dragon-name-form" hidden>
+            <label for="dragon-name-input">Dragon name</label>
+            <input id="dragon-name-input" type="text" maxlength="30" required>
+            <button type="submit">Save</button>
+            <button type="button" id="cancel-dragon-name">Cancel</button>
+          </form>
         </div>
       </section>
       <section class="profile-choices">
@@ -50,24 +56,20 @@
           <h2>Choose Your Avatar</h2>
           <div class="avatar-options">
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="avatar" checked>
+              <input type="radio" name="avatar" checked aria-label="Girl with dark braided hair in a purple celestial frame">
               <img src="images/avatar1.png" alt="Girl with dark braided hair in a purple celestial frame">
-              <span class="choice-caption">Avatar 1</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="avatar">
+              <input type="radio" name="avatar" aria-label="Girl with long brown hair and a lavender sweater">
               <img src="images/avatar2.png" alt="Girl with long brown hair and a lavender sweater">
-              <span class="choice-caption">Avatar 2</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="avatar">
+              <input type="radio" name="avatar" aria-label="Girl with blonde hair in a blue celestial frame">
               <img src="images/avatar3.png" alt="Girl with blonde hair in a blue celestial frame">
-              <span class="choice-caption">Avatar 3</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="avatar">
+              <input type="radio" name="avatar" aria-label="Girl with dark hair and pink highlights in a pink celestial frame">
               <img src="images/avatar4.png" alt="Girl with dark hair and pink highlights in a pink celestial frame">
-              <span class="choice-caption">Avatar 4</span>
             </label>
           </div>
         </div>
@@ -75,44 +77,26 @@
           <h2>Choose Your Guardian Dragon</h2>
           <div class="dragon-options">
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="dragon" checked>
+              <input type="radio" name="dragon" checked aria-label="Blue dragon with icy wings">
               <img src="images/dragon1.png" alt="Blue dragon with icy wings">
-              <span class="choice-caption">Dragon 1</span>
+              <span class="choice-caption">Glacius</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="dragon">
+              <input type="radio" name="dragon" aria-label="Lavender dragon with purple wings">
               <img src="images/dragon2.png" alt="Lavender dragon with purple wings">
-              <span class="choice-caption">Dragon 2</span>
+              <span class="choice-caption">Lunara</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="dragon">
+              <input type="radio" name="dragon" aria-label="Green dragon with emerald wings">
               <img src="images/dragon3.png" alt="Green dragon with emerald wings">
-              <span class="choice-caption">Dragon 3</span>
+              <span class="choice-caption">Terranox</span>
             </label>
             <label class="picture-choice selectable-choice">
-              <input type="radio" name="dragon">
+              <input type="radio" name="dragon" aria-label="Orange dragon with fiery wings">
               <img src="images/dragon4.png" alt="Orange dragon with fiery wings">
-              <span class="choice-caption">Dragon 4</span>
+              <span class="choice-caption">Ignis</span>
             </label>
           </div>
-        </div>
-      </section>
-      <section class="profile-stats">
-        <div class="stat-card">
-          <h3 id="champion-level">Level 1</h3>
-          <p>Champion Level</p>
-        </div>
-        <div class="stat-card">
-          <h3>Coming Soon</h3>
-          <p>Quest Streak</p>
-        </div>
-        <div class="stat-card">
-          <h3 id="quest-completed">0</h3>
-          <p>Quests Complete</p>
-        </div>
-        <div class="stat-card">
-          <h3>Coming Soon</h3>
-          <p>Badges</p>
         </div>
       </section>
     </main>
@@ -121,7 +105,7 @@
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js">
     </script>
-    <script src="script.js?v=20261204-name" defer>
+    <script src="script.js?v=20261204-profile-names" defer>
     </script>
   </body>
 </html>

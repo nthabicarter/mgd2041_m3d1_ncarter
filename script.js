@@ -131,12 +131,19 @@ function deleteCheckedQuest() {
   document.getElementById('quest-message').textContent = 'Check a quest first, then click Delete Quest.';
 }
 
+var dragonNames = ['Glacius', 'Lunara', 'Terranox', 'Ignis'];
+
 // Keep the preview description in sync with the selected artwork.
 function updateProfilePreview(type, choice) {
   var preview = document.getElementById(type + '-preview');
   var options = document.querySelectorAll('input[name="' + type + '"]');
   preview.src = 'images/' + type + choice + '.png';
   preview.alt = options[Number(choice) - 1].parentElement.querySelector('img').alt;
+  if (type === 'dragon') {
+    document.getElementById('guardian-name').textContent = localStorage.getItem('dragonChampions-dragonName-' + choice) || dragonNames[Number(choice) - 1];
+    document.getElementById('dragon-name-form').hidden = true;
+    document.getElementById('edit-dragon-name').hidden = false;
+  }
 }
 
 function chooseProfileImage(event) {
@@ -150,7 +157,7 @@ function chooseProfileImage(event) {
 function setupProfileChoice(type) {
   var radios = document.querySelectorAll('input[name="' + type + '"]');
   var selected = Number(localStorage.getItem('dragonChampions-' + type)) || 1;
-  if (selected < 1 || selected > 4) selected = 1;
+  if (!Number.isInteger(selected) || selected < 1 || selected > 4) selected = 1;
   for (var i = 0; i < radios.length; i++) {
     radios[i].dataset.choice = String(i + 1);
     radios[i].checked = (i + 1 === selected);
@@ -166,7 +173,11 @@ function setupChampionName() {
   var form = document.getElementById('champion-name-form');
   var input = document.getElementById('champion-name-input');
   var key = 'dragonChampions-name';
-  name.textContent = localStorage.getItem(key) || 'Champion';
+  function showName(value) {
+    name.textContent = value;
+    document.getElementById('profile-welcome').textContent = 'Welcome, ' + value + '!';
+  }
+  showName(localStorage.getItem(key) || 'Champion');
 
   function closeEditor() {
     form.hidden = true;
@@ -189,13 +200,77 @@ function setupChampionName() {
       return;
     }
     localStorage.setItem(key, newName);
-    name.textContent = newName;
+    showName(newName);
     closeEditor();
   });
   document.getElementById('cancel-champion-name').addEventListener('click', closeEditor);
 }
 
+// Each Guardian Dragon can have its own saved custom name.
+function setupDragonName() {
+  var name = document.getElementById('guardian-name');
+  var edit = document.getElementById('edit-dragon-name');
+  var form = document.getElementById('dragon-name-form');
+  var input = document.getElementById('dragon-name-input');
+  function closeEditor() {
+    form.hidden = true;
+    edit.hidden = false;
+    edit.focus();
+  }
+  edit.addEventListener('click', function () {
+    input.value = name.textContent;
+    form.hidden = false;
+    edit.hidden = true;
+    input.focus();
+    input.select();
+  });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var newName = input.value.trim();
+    if (!newName) { input.focus(); return; }
+    var choice = document.querySelector('input[name="dragon"]:checked').dataset.choice;
+    localStorage.setItem('dragonChampions-dragonName-' + choice, newName);
+    name.textContent = newName;
+    closeEditor();
+  });
+  document.getElementById('cancel-dragon-name').addEventListener('click', closeEditor);
+}
+
+// First-time setup stays on the homepage and saves choices in this browser.
+function setupFirstQuest() {
+  var start = document.getElementById('start-quest');
+  if (!start) return;
+  var dialog = document.getElementById('quest-setup');
+  var form = document.getElementById('quest-setup-form');
+  var input = document.getElementById('setup-name');
+  start.addEventListener('click', function (event) {
+    if (localStorage.getItem('dragonChampions-setupComplete') === 'yes') return;
+    event.preventDefault();
+    input.value = localStorage.getItem('dragonChampions-name') || '';
+    dialog.showModal();
+    input.focus();
+  });
+  input.addEventListener('input', function () { input.setCustomValidity(''); });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = input.value.trim();
+    if (!name) {
+      input.setCustomValidity('Please enter your Champion name.');
+      input.reportValidity();
+      return;
+    }
+    var dragon = form.querySelector('input[name="setup-dragon"]:checked');
+    if (!dragon) return;
+    localStorage.setItem('dragonChampions-name', name);
+    localStorage.setItem('dragonChampions-dragon', dragon.value);
+    localStorage.setItem('dragonChampions-setupComplete', 'yes');
+    window.location.href = 'profile.html';
+  });
+  document.getElementById('cancel-setup').addEventListener('click', function () { dialog.close(); });
+}
+
 function startWebsite() {
+  setupFirstQuest();
   quests = loadQuests();
   if (document.getElementById('quest-list')) {
     showQuests();
@@ -206,12 +281,7 @@ function startWebsite() {
     setupChampionName();
     setupProfileChoice('avatar');
     setupProfileChoice('dragon');
-    var completed = 0;
-    for (var i = 0; i < quests.length; i++) {
-      if (quests[i].done) completed++;
-    }
-    document.getElementById('quest-completed').textContent = completed;
-    document.getElementById('champion-level').textContent = 'Level ' + (Math.floor(getEarnedXP() / 500) + 1);
+    setupDragonName();
   }
 }
 
